@@ -1,6 +1,7 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { taskSchema, type TaskFormValues } from '../schemas/task';
+import { FieldError } from '@/components/ui/FieldError';
+import { taskSchema, type TaskFormValues } from '../model';
 
 type AddTaskFormProps = {
   onCreate: (values: TaskFormValues) => Promise<void> | void;
@@ -33,9 +34,7 @@ export function AddTaskForm({ onCreate }: AddTaskFormProps) {
           aria-describedby={errors.title ? 'title-error' : undefined}
         />
         {errors.title && (
-          <p id="title-error" className="field-error" role="alert">
-            {errors.title.message}
-          </p>
+          <FieldError id="title-error" message={errors.title.message} />
         )}
       </div>
 

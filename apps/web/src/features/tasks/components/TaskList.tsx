@@ -1,4 +1,5 @@
-import { Task, type TaskItem } from './Task';
+import { Task } from './Task';
+import type { TaskItem } from '../model';
 
 type TaskListProps = {
   tasks: TaskItem[];

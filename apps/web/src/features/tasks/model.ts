@@ -12,3 +12,11 @@ export const taskSchema = z.object({
 
 export type TaskFormValues = z.infer<typeof taskSchema>;
 export type TaskPriority = TaskFormValues['priority'];
+
+export type TaskItem = {
+  id: string;
+  title: string;
+  done: boolean;
+  priority: TaskPriority;
+  dueAt?: string;
+};

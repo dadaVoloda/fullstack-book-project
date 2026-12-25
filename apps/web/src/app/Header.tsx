@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router';
-import { useTheme } from '../theme';
+import { useTheme } from './theme';
 
 export function Header() {
   const { theme, toggle } = useTheme();

@@ -1,4 +1,4 @@
-import { useUiStore, type TaskFilter } from '../store/ui';
+import { useUiStore, type TaskFilter } from '../store';
 
 const filters: { value: TaskFilter; label: string }[] = [
   { value: 'all', label: 'Все' },

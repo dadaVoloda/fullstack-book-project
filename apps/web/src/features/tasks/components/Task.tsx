@@ -1,13 +1,5 @@
 import { Link } from 'react-router';
-import type { TaskPriority } from '../schemas/task';
-
-export type TaskItem = {
-  id: string;
-  title: string;
-  done: boolean;
-  priority: TaskPriority;
-  dueAt?: string;
-};
+import type { TaskItem } from '../model';
 
 type TaskProps = {
   task: TaskItem;
