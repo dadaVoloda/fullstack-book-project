@@ -1,3 +1,4 @@
+import { AddTaskForm } from './components/AddTaskForm';
 import { Header } from './components/Header';
 import { TaskList } from './components/TaskList';
 
@@ -11,6 +12,7 @@ export default function App() {
     <div className="app">
       <Header />
       <TaskList tasks={tasks} />
+      <AddTaskForm />
     </div>
   );
 }
