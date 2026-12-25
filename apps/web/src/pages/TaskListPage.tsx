@@ -1,38 +1,67 @@
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { AddTaskForm } from '../components/AddTaskForm';
 import { TaskList } from '../components/TaskList';
 import type { TaskItem } from '../components/Task';
 
-type Status = 'loading' | 'error' | 'ready';
+async function fetchTasks({
+  signal,
+}: {
+  signal: AbortSignal;
+}): Promise<TaskItem[]> {
+  const response = await fetch('/tasks.json', { signal });
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
-type TaskListPageProps = {
-  tasks: TaskItem[];
-  status: Status;
-  onAdd: (title: string) => void;
-  onToggle: (id: string) => void;
-  onRemove: (id: string) => void;
-};
+  const data: TaskItem[] = await response.json();
+  return data;
+}
 
-export function TaskListPage({
-  tasks,
-  status,
-  onAdd,
-  onToggle,
-  onRemove,
-}: TaskListPageProps) {
+export function TaskListPage() {
+  const queryClient = useQueryClient();
+  const {
+    data: tasks = [],
+    isPending,
+    isError,
+  } = useQuery({
+    queryKey: ['tasks'],
+    queryFn: fetchTasks,
+  });
+
+  function updateTasks(updater: (current: TaskItem[]) => TaskItem[]) {
+    queryClient.setQueryData<TaskItem[]>(['tasks'], (current = []) =>
+      updater(current),
+    );
+  }
+
+  function addTask(title: string) {
+    updateTasks((current) => [
+      ...current,
+      { id: crypto.randomUUID(), title, done: false },
+    ]);
+  }
+
+  function toggleTask(id: string) {
+    updateTasks((current) =>
+      current.map((task) =>
+        task.id === id ? { ...task, done: !task.done } : task,
+      ),
+    );
+  }
+
+  function removeTask(id: string) {
+    updateTasks((current) => current.filter((task) => task.id !== id));
+  }
+
+  if (isPending) return <p>Загрузка…</p>;
+  if (isError) return <p>Не удалось загрузить задачи</p>;
+
   return (
     <>
-      {status === 'loading' && <p>Загрузка…</p>}
-      {status === 'error' && <p>Не удалось загрузить задачи</p>}
-      {status === 'ready' && (
-        <>
-          {tasks.length === 0 ? (
-            <p>Пока пусто</p>
-          ) : (
-            <TaskList tasks={tasks} onToggle={onToggle} onRemove={onRemove} />
-          )}
-          <AddTaskForm onAdd={onAdd} />
-        </>
+      {tasks.length === 0 ? (
+        <p>Пока пусто</p>
+      ) : (
+        <TaskList tasks={tasks} onToggle={toggleTask} onRemove={removeTask} />
       )}
+      <AddTaskForm onAdd={addTask} />
     </>
   );
 }
