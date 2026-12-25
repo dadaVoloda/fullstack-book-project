@@ -1,23 +1,34 @@
-import { useState } from 'react';
-
-type TaskProps = {
+export type TaskItem = {
+  id: string;
   title: string;
-  done?: boolean;
+  done: boolean;
 };
 
-export function Task({ title, done = false }: TaskProps) {
-  const [isDone, setIsDone] = useState(done);
+type TaskProps = {
+  task: TaskItem;
+  onToggle: (id: string) => void;
+  onRemove: (id: string) => void;
+};
 
+export function Task({ task, onToggle, onRemove }: TaskProps) {
   return (
-    <li className={isDone ? 'task task--done' : 'task'}>
+    <li className={task.done ? 'task task--done' : 'task'}>
       <label>
         <input
           type="checkbox"
-          checked={isDone}
-          onChange={(event) => setIsDone(event.target.checked)}
+          checked={task.done}
+          onChange={() => onToggle(task.id)}
         />
-        {title}
+        {task.title}
       </label>
+
+      <button
+        type="button"
+        aria-label={`Удалить задачу ${task.title}`}
+        onClick={() => onRemove(task.id)}
+      >
+        ×
+      </button>
     </li>
   );
 }

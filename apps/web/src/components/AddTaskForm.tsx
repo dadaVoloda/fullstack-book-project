@@ -1,11 +1,19 @@
 import { useState, type FormEvent } from 'react';
 
-export function AddTaskForm() {
+type AddTaskFormProps = {
+  onAdd: (title: string) => void;
+};
+
+export function AddTaskForm({ onAdd }: AddTaskFormProps) {
   const [title, setTitle] = useState('');
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    console.log('Новая задача:', title);
+
+    const trimmed = title.trim();
+    if (!trimmed) return;
+
+    onAdd(trimmed);
     setTitle('');
   }
 

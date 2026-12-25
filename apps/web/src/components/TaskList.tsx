@@ -1,20 +1,21 @@
-import { Task } from './Task';
-
-type TaskItem = {
-  id: string;
-  title: string;
-  done?: boolean;
-};
+import { Task, type TaskItem } from './Task';
 
 type TaskListProps = {
   tasks: TaskItem[];
+  onToggle: (id: string) => void;
+  onRemove: (id: string) => void;
 };
 
-export function TaskList({ tasks }: TaskListProps) {
+export function TaskList({ tasks, onToggle, onRemove }: TaskListProps) {
   return (
     <ul className="task-list">
       {tasks.map((task) => (
-        <Task key={task.id} title={task.title} done={task.done} />
+        <Task
+          key={task.id}
+          task={task}
+          onToggle={onToggle}
+          onRemove={onRemove}
+        />
       ))}
     </ul>
   );
