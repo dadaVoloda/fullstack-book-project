@@ -23,6 +23,7 @@ https://github.com/dadaVoloda/fullstack-book-project/archive/refs/tags/p04-01-en
 ```text
 apps/
   web/        # фронтенд на Vite + React + TypeScript
+  api/        # сервер на Node.js
 ```
 
 ## Запуск
