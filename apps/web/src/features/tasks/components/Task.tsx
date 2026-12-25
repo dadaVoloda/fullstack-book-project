@@ -7,6 +7,9 @@ type TaskProps = {
   onToggle: (id: string) => void;
   onRemove: (id: string) => void;
   onDropTask: (sourceId: string, targetId: string) => void;
+  onMoveTask: (sourceId: string, targetId: string) => void;
+  prevId?: string;
+  nextId?: string;
 };
 
 export const Task = memo(function Task({
@@ -14,6 +17,9 @@ export const Task = memo(function Task({
   onToggle,
   onRemove,
   onDropTask,
+  onMoveTask,
+  prevId,
+  nextId,
 }: TaskProps) {
   return (
     <li
@@ -39,6 +45,27 @@ export const Task = memo(function Task({
       </label>
 
       <Link to={`/tasks/${task.id}`}>Открыть</Link>
+
+      <button
+        type="button"
+        aria-label={`Переместить задачу ${task.title} выше`}
+        disabled={!prevId}
+        onClick={() => {
+          if (prevId) onMoveTask(task.id, prevId);
+        }}
+      >
+        ↑
+      </button>
+      <button
+        type="button"
+        aria-label={`Переместить задачу ${task.title} ниже`}
+        disabled={!nextId}
+        onClick={() => {
+          if (nextId) onMoveTask(task.id, nextId);
+        }}
+      >
+        ↓
+      </button>
 
       <button
         type="button"

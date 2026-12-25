@@ -25,6 +25,7 @@ export function TaskListScreen() {
     data: tasks = [],
     isPending,
     isError,
+    refetch,
   } = useQuery({
     queryKey: ['tasks'],
     queryFn: fetchTasks,
@@ -126,7 +127,16 @@ export function TaskListScreen() {
   }, [tasks, filter, deferredQuery]);
 
   if (isPending) return <p>Загрузка…</p>;
-  if (isError) return <p>Не удалось загрузить задачи</p>;
+  if (isError) {
+    return (
+      <>
+        <p>Не удалось загрузить задачи</p>
+        <button type="button" onClick={() => void refetch()}>
+          Повторить
+        </button>
+      </>
+    );
+  }
 
   return (
     <>
@@ -140,13 +150,14 @@ export function TaskListScreen() {
       />
       <FilterPanel />
       {visibleTasks.length === 0 ? (
-        <p>Пока пусто</p>
+        <p>{tasks.length === 0 ? 'Пока пусто' : 'Ничего не найдено'}</p>
       ) : (
         <TaskList
           tasks={visibleTasks}
           onToggle={toggleTask}
           onRemove={removeTask}
           onDropTask={moveTask}
+          onMoveTask={moveTask}
         />
       )}
       <AddTaskForm onCreate={createTask} />

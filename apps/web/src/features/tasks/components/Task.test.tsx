@@ -23,6 +23,7 @@ test('сообщает об отметке задачи', async () => {
         onToggle={onToggle}
         onRemove={onRemove}
         onDropTask={vi.fn()}
+        onMoveTask={vi.fn()}
       />
     </MemoryRouter>,
   );
@@ -44,6 +45,7 @@ test('сообщает об удалении задачи', async () => {
         onToggle={onToggle}
         onRemove={onRemove}
         onDropTask={vi.fn()}
+        onMoveTask={vi.fn()}
       />
     </MemoryRouter>,
   );
@@ -53,4 +55,62 @@ test('сообщает об удалении задачи', async () => {
   );
 
   expect(onRemove).toHaveBeenCalledWith('1');
+});
+
+test('перемещает задачу кнопками вверх и вниз', async () => {
+  const user = userEvent.setup();
+  const onMoveTask = vi.fn();
+
+  render(
+    <MemoryRouter>
+      <Task
+        task={task}
+        onToggle={vi.fn()}
+        onRemove={vi.fn()}
+        onDropTask={vi.fn()}
+        onMoveTask={onMoveTask}
+        prevId="0"
+        nextId="2"
+      />
+    </MemoryRouter>,
+  );
+
+  await user.click(
+    screen.getByRole('button', {
+      name: /переместить задачу купить молоко выше/i,
+    }),
+  );
+  await user.click(
+    screen.getByRole('button', {
+      name: /переместить задачу купить молоко ниже/i,
+    }),
+  );
+
+  expect(onMoveTask).toHaveBeenNthCalledWith(1, '1', '0');
+  expect(onMoveTask).toHaveBeenNthCalledWith(2, '1', '2');
+});
+
+test('отключает кнопки перемещения на краях списка', () => {
+  render(
+    <MemoryRouter>
+      <Task
+        task={task}
+        onToggle={vi.fn()}
+        onRemove={vi.fn()}
+        onDropTask={vi.fn()}
+        onMoveTask={vi.fn()}
+      />
+    </MemoryRouter>,
+  );
+
+  expect(
+    screen.getByRole('button', {
+      name: /переместить задачу купить молоко выше/i,
+    }),
+  ).toBeDisabled();
+  expect(
+    screen.getByRole('button', {
+      name: /переместить задачу купить молоко ниже/i,
+    }),
+  ).toBeDisabled();
 });
