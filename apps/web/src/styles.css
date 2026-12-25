@@ -1,8 +1,26 @@
 :root {
+  --bg: #f3f5f8;
+  --surface: #ffffff;
+  --surface-done: #f5f7fa;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --border: #dde3ea;
+  --accent: #2563eb;
+  --accent-contrast: #ffffff;
+
   font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
-  color: #1f2937;
-  background: #f3f5f8;
   line-height: 1.5;
+}
+
+:root[data-theme='dark'] {
+  --bg: #111827;
+  --surface: #1f2937;
+  --surface-done: #273244;
+  --text: #f9fafb;
+  --muted: #9ca3af;
+  --border: #374151;
+  --accent: #60a5fa;
+  --accent-contrast: #111827;
 }
 
 * {
@@ -12,6 +30,8 @@
 body {
   margin: 0;
   min-width: 320px;
+  background: var(--bg);
+  color: var(--text);
 }
 
 .app {
@@ -43,21 +63,21 @@ body {
 
 .task {
   padding: 1rem 1.25rem;
-  background: #ffffff;
-  border: 1px solid #dde3ea;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 12px;
 }
 
 .task--done {
-  color: #6b7280;
+  color: var(--muted);
   text-decoration: line-through;
-  background: #f5f7fa;
+  background: var(--surface-done);
 }
 
 .card {
   padding: 1.25rem;
-  background: #ffffff;
-  border: 1px solid #dde3ea;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 16px;
 }
 
@@ -70,7 +90,9 @@ body {
 .task-form input {
   flex: 1;
   padding: 0.75rem 1rem;
-  border: 1px solid #dde3ea;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
   border-radius: 10px;
   font: inherit;
 }
@@ -79,8 +101,8 @@ body {
   padding: 0.75rem 1.25rem;
   border: 0;
   border-radius: 10px;
-  background: #2563eb;
-  color: #ffffff;
+  background: var(--accent);
+  color: var(--accent-contrast);
   font: inherit;
   cursor: pointer;
 }
