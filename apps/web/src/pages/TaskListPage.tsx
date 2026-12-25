@@ -1,8 +1,10 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { AddTaskForm } from '../components/AddTaskForm';
+import { FilterPanel } from '../components/FilterPanel';
 import { TaskList } from '../components/TaskList';
 import type { TaskItem } from '../components/Task';
 import type { TaskFormValues } from '../schemas/task';
+import { useUiStore } from '../store/ui';
 
 async function fetchTasks({
   signal,
@@ -18,6 +20,7 @@ async function fetchTasks({
 
 export function TaskListPage() {
   const queryClient = useQueryClient();
+  const filter = useUiStore((state) => state.filter);
   const {
     data: tasks = [],
     isPending,
@@ -61,12 +64,23 @@ export function TaskListPage() {
   if (isPending) return <p>Загрузка…</p>;
   if (isError) return <p>Не удалось загрузить задачи</p>;
 
+  const visibleTasks = tasks.filter((task) => {
+    if (filter === 'active') return !task.done;
+    if (filter === 'done') return task.done;
+    return true;
+  });
+
   return (
     <>
-      {tasks.length === 0 ? (
+      <FilterPanel />
+      {visibleTasks.length === 0 ? (
         <p>Пока пусто</p>
       ) : (
-        <TaskList tasks={tasks} onToggle={toggleTask} onRemove={removeTask} />
+        <TaskList
+          tasks={visibleTasks}
+          onToggle={toggleTask}
+          onRemove={removeTask}
+        />
       )}
       <AddTaskForm onCreate={createTask} />
     </>
