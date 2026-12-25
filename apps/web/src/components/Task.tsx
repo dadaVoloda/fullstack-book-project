@@ -13,11 +13,24 @@ type TaskProps = {
   task: TaskItem;
   onToggle: (id: string) => void;
   onRemove: (id: string) => void;
+  onDropTask: (sourceId: string, targetId: string) => void;
 };
 
-export function Task({ task, onToggle, onRemove }: TaskProps) {
+export function Task({ task, onToggle, onRemove, onDropTask }: TaskProps) {
   return (
-    <li className={task.done ? 'task task--done' : 'task'}>
+    <li
+      className={task.done ? 'task task--done' : 'task'}
+      draggable
+      onDragStart={(event) => {
+        event.dataTransfer.setData('text/plain', task.id);
+      }}
+      onDragOver={(event) => event.preventDefault()}
+      onDrop={(event) => {
+        event.preventDefault();
+        const sourceId = event.dataTransfer.getData('text/plain');
+        if (sourceId) onDropTask(sourceId, task.id);
+      }}
+    >
       <label>
         <input
           type="checkbox"

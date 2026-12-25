@@ -18,7 +18,12 @@ test('сообщает об отметке задачи', async () => {
 
   render(
     <MemoryRouter>
-      <Task task={task} onToggle={onToggle} onRemove={onRemove} />
+      <Task
+        task={task}
+        onToggle={onToggle}
+        onRemove={onRemove}
+        onDropTask={vi.fn()}
+      />
     </MemoryRouter>,
   );
 
@@ -34,7 +39,12 @@ test('сообщает об удалении задачи', async () => {
 
   render(
     <MemoryRouter>
-      <Task task={task} onToggle={onToggle} onRemove={onRemove} />
+      <Task
+        task={task}
+        onToggle={onToggle}
+        onRemove={onRemove}
+        onDropTask={vi.fn()}
+      />
     </MemoryRouter>,
   );
 

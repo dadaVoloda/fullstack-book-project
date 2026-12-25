@@ -4,9 +4,15 @@ type TaskListProps = {
   tasks: TaskItem[];
   onToggle: (id: string) => void;
   onRemove: (id: string) => void;
+  onDropTask: (sourceId: string, targetId: string) => void;
 };
 
-export function TaskList({ tasks, onToggle, onRemove }: TaskListProps) {
+export function TaskList({
+  tasks,
+  onToggle,
+  onRemove,
+  onDropTask,
+}: TaskListProps) {
   return (
     <ul className="task-list">
       {tasks.map((task) => (
@@ -15,6 +21,7 @@ export function TaskList({ tasks, onToggle, onRemove }: TaskListProps) {
           task={task}
           onToggle={onToggle}
           onRemove={onRemove}
+          onDropTask={onDropTask}
         />
       ))}
     </ul>
