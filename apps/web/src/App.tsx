@@ -1,7 +1,10 @@
 import { useEffect, useState } from 'react';
-import { AddTaskForm } from './components/AddTaskForm';
-import { Header } from './components/Header';
-import { TaskList } from './components/TaskList';
+import { BrowserRouter, Route, Routes } from 'react-router';
+import { Layout } from './components/Layout';
+import { TaskListPage } from './pages/TaskListPage';
+import { TaskPage } from './pages/TaskPage';
+import { SettingsPage } from './pages/SettingsPage';
+import { NotFoundPage } from './pages/NotFoundPage';
 import type { TaskItem } from './components/Task';
 
 type Status = 'loading' | 'error' | 'ready';
@@ -55,24 +58,26 @@ export default function App() {
   }
 
   return (
-    <div className="app">
-      <Header />
-      {status === 'loading' && <p>Загрузка…</p>}
-      {status === 'error' && <p>Не удалось загрузить задачи</p>}
-      {status === 'ready' && (
-        <>
-          {tasks.length === 0 ? (
-            <p>Пока пусто</p>
-          ) : (
-            <TaskList
-              tasks={tasks}
-              onToggle={toggleTask}
-              onRemove={removeTask}
-            />
-          )}
-          <AddTaskForm onAdd={addTask} />
-        </>
-      )}
-    </div>
+    <BrowserRouter>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route
+            index
+            element={
+              <TaskListPage
+                tasks={tasks}
+                status={status}
+                onAdd={addTask}
+                onToggle={toggleTask}
+                onRemove={removeTask}
+              />
+            }
+          />
+          <Route path="tasks/:id" element={<TaskPage />} />
+          <Route path="settings" element={<SettingsPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   );
 }

@@ -1,3 +1,5 @@
+import { Link } from 'react-router';
+
 export type TaskItem = {
   id: string;
   title: string;
@@ -21,6 +23,8 @@ export function Task({ task, onToggle, onRemove }: TaskProps) {
         />
         {task.title}
       </label>
+
+      <Link to={`/tasks/${task.id}`}>Открыть</Link>
 
       <button
         type="button"
