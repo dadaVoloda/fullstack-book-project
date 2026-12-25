@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { Link } from 'react-router';
 import type { TaskItem } from '../model';
 
@@ -8,7 +9,12 @@ type TaskProps = {
   onDropTask: (sourceId: string, targetId: string) => void;
 };
 
-export function Task({ task, onToggle, onRemove, onDropTask }: TaskProps) {
+export const Task = memo(function Task({
+  task,
+  onToggle,
+  onRemove,
+  onDropTask,
+}: TaskProps) {
   return (
     <li
       className={task.done ? 'task task--done' : 'task'}
@@ -43,4 +49,4 @@ export function Task({ task, onToggle, onRemove, onDropTask }: TaskProps) {
       </button>
     </li>
   );
-}
+});
