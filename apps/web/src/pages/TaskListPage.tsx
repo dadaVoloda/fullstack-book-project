@@ -2,6 +2,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { AddTaskForm } from '../components/AddTaskForm';
 import { TaskList } from '../components/TaskList';
 import type { TaskItem } from '../components/Task';
+import type { TaskFormValues } from '../schemas/task';
 
 async function fetchTasks({
   signal,
@@ -32,10 +33,16 @@ export function TaskListPage() {
     );
   }
 
-  function addTask(title: string) {
+  function createTask(values: TaskFormValues) {
     updateTasks((current) => [
       ...current,
-      { id: crypto.randomUUID(), title, done: false },
+      {
+        id: crypto.randomUUID(),
+        title: values.title,
+        done: false,
+        priority: values.priority,
+        dueAt: values.dueAt || undefined,
+      },
     ]);
   }
 
@@ -61,7 +68,7 @@ export function TaskListPage() {
       ) : (
         <TaskList tasks={tasks} onToggle={toggleTask} onRemove={removeTask} />
       )}
-      <AddTaskForm onAdd={addTask} />
+      <AddTaskForm onCreate={createTask} />
     </>
   );
 }

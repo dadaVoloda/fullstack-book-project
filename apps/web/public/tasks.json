@@ -1,4 +1,4 @@
 [
-  { "id": "1", "title": "Купить молоко", "done": false },
-  { "id": "2", "title": "Позвонить маме", "done": true }
+  { "id": "1", "title": "Купить молоко", "done": false, "priority": "normal" },
+  { "id": "2", "title": "Позвонить маме", "done": true, "priority": "high" }
 ]
